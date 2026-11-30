@@ -1,0 +1,16 @@
+services:
+  traffic-control:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: traffic-control:latest
+    container_name: traffic-control
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+    restart: unless-stopped
+    # Optional: override with your own live RTSP config or custom 640x480 approach videos
+    # volumes:
+    #   - ./traffic_signal_ml/configs/feeds.yaml:/app/traffic_signal_ml/configs/feeds.yaml:ro
+    #   - ./traffic_signal_ml/artifacts/demo_videos:/app/traffic_signal_ml/artifacts/demo_videos:ro

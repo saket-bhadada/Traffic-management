@@ -2,8 +2,15 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, ShieldAlert, StepForward } from 'lucide-react';
 import { LANES, LightColor, SignalState } from '../simulation/stateMachine';
 
-const API_BASE = 'http://localhost:8000';
-const WS_URL = 'ws://localhost:8000/ws/traffic';
+const isViteDev = window.location.port === '5173';
+const API_BASE =
+  import.meta.env.VITE_API_BASE ||
+  (isViteDev ? 'http://localhost:8000' : window.location.origin);
+const WS_URL =
+  import.meta.env.VITE_WS_URL ||
+  (isViteDev
+    ? 'ws://localhost:8000/ws/traffic'
+    : `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.host}/ws/traffic`);
 
 const SHORT_LANE = {
   N: 'North',

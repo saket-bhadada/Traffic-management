@@ -16,8 +16,10 @@ from typing import Any, Dict, List, Optional
 import cv2
 import numpy as np
 import yaml
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from src.control.controller import ControllerDecision, TrafficSignalController
@@ -273,3 +275,20 @@ async def websocket_traffic(websocket: WebSocket) -> None:
         logger.info("React WebSocket client disconnected.")
     except Exception as e:
         logger.error("WebSocket error: %s", e)
+
+
+# ----------------- Built Frontend SPA (Docker / Production) -----------------
+
+FRONTEND_DIST = ROOT_DIR.parent / "frontend" / "dist"
+if (FRONTEND_DIST / "index.html").is_file():
+    if (FRONTEND_DIST / "assets").is_dir():
+        app.mount("/assets", StaticFiles(directory=str(FRONTEND_DIST / "assets")), name="assets")
+
+    @app.get("/{full_path:path}")
+    def serve_frontend(full_path: str) -> FileResponse:
+        if full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not found")
+        candidate = (FRONTEND_DIST / full_path).resolve()
+        if full_path and candidate.is_file() and FRONTEND_DIST.resolve() in candidate.parents:
+            return FileResponse(candidate)
+        return FileResponse(FRONTEND_DIST / "index.html")

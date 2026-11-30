@@ -1,0 +1,39 @@
+# Git & IDE
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+*.md
+
+# Local environments & dependencies
+.venv
+venv
+env
+.env
+.env.*
+node_modules
+frontend/node_modules
+frontend/dist
+
+# Python caches & tests
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.coverage
+htmlcov
+traffic_signal_ml/tests
+
+# Raw datasets, training runs, and unused weight files
+traffic_signal_ml/data
+traffic_signal_ml/artifacts/yolo_runs
+traffic_signal_ml/artifacts/*.csv
+traffic_signal_ml/artifacts/*.json
+traffic_signal_ml/check_out
+traffic_signal_ml/weights
+traffic_signal_ml/yolov8n.pt
+weights
+yolov8n.pt
+*.log
